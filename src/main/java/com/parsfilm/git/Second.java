@@ -6,5 +6,6 @@ public class Second {
         for (int i = 0; i < 5; i++) {
             System.out.println("GIT");
         }
+        System.out.println("!!!");
     }
 }
