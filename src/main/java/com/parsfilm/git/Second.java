@@ -9,4 +9,5 @@ public class Second {
         System.out.println("!!!");
     }
     //изменение удаленное 
+    // 0
 }
