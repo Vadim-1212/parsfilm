@@ -6,7 +6,8 @@ public class Second {
         for (int i = 0; i < 5; i++) {
             System.out.println("GIT!!!");
         }
-        System.out.println("!!!");
+        System.out.println("!!! HI ");
+        System.out.println("!!! HI ");
     }
     //изменение удаленное
     //изменение удаленное
