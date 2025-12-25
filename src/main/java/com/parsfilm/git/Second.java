@@ -2,7 +2,7 @@ package com.parsfilm.git;
 
 public class Second {
     public static void main(String[] args) {
-        System.out.println("GIT HELLO");
+        System.out.println("GIT HELLO DEVELOP");
         for (int i = 0; i < 5; i++) {
             System.out.println("GIT!!!");
         }
