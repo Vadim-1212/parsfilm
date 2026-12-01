@@ -6,6 +6,7 @@ import com.parsfilm.dto.FilmDto;
 import com.parsfilm.service.EmailService;
 import com.parsfilm.service.FilmReportService;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jms.annotation.JmsListener;
 import org.springframework.stereotype.Service;
 
@@ -19,13 +20,16 @@ public class FilmMessageConsumer {
     private final ObjectMapper objectMapper;
     private final EmailService emailService;
     private final FilmReportService filmReportService;
+    private final String reportRecipient;
 
     public FilmMessageConsumer(ObjectMapper objectMapper,
                                EmailService emailService,
-                               FilmReportService filmReportService) {
+                               FilmReportService filmReportService,
+                               @Value("${film.report.recipient}") String reportRecipient) {
         this.objectMapper = objectMapper;
         this.emailService = emailService;
         this.filmReportService = filmReportService;
+        this.reportRecipient = reportRecipient;
     }
 
     @JmsListener(destination = "${film.queue.name}")
@@ -48,7 +52,7 @@ public class FilmMessageConsumer {
             }
 
             // 2. Отправляем email через существующий EmailService
-            emailService.sendReportByEmail("reports@example.com", zipFile);
+            emailService.sendReportByEmail(reportRecipient, zipFile);
 
             log.info("Consumer: отправлен email с {} фильмами", films.size());
 

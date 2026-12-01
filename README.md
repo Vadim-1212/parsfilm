@@ -21,7 +21,7 @@ Java 17, Spring Boot 3.5 (Web, WebFlux WebClient, Data JPA, Mail, JMS), PostgreS
 
 1. PostgreSQL на `localhost:5432`, база `parsfilm`.
 2. `docker compose up -d` поднимает ActiveMQ.
-3. В `src/main/resources/application.properties` указать `kinopoisk.api.token` и почту (`spring.mail.username`, `spring.mail.password`).
+3. В `src/main/resources/application.properties` указать `kinopoisk.api.token` и почту (`spring.mail.username`, `spring.mail.password`) и адрес для отчётов `film.report.recipient`.
 4. `./mvnw spring-boot:run`
 
 ## Тесты
